@@ -12,13 +12,13 @@ A aplicação expõe operações REST para consultar produtos e estado da máqui
 
 ## Verificações
 
-| Verificação | Evidência disponível | Resultado |
-|---|---|---|
-| Testes automatizados | `target/surefire-reports`, execução limpa mais recente | 42 testes passaram; 0 falhas, 0 erros e 0 ignorados. |
-| JaCoCo — instruções | `target/site/jacoco/jacoco.xml`, execução limpa mais recente | 79,6% (1.298 cobertas de 1.630), acima do mínimo de 75%. |
-| JaCoCo — branches | `target/site/jacoco/jacoco.xml`, execução limpa mais recente | 68,9% (62 cobertos de 90). |
-| Checkstyle | `mvn -B checkstyle:check spotbugs:check`, nesta revisão | 0 violações. |
-| SpotBugs | `mvn -B checkstyle:check spotbugs:check`, nesta revisão | 0 alertas e 0 erros. |
+| Verificação          | Evidência disponível                                         | Resultado                                                |
+| -------------------- | ------------------------------------------------------------ | -------------------------------------------------------- |
+| Testes automatizados | `target/surefire-reports`, execução limpa mais recente       | 42 testes passaram; 0 falhas, 0 erros e 0 ignorados.     |
+| JaCoCo — instruções  | `target/site/jacoco/jacoco.xml`, execução limpa mais recente | 79,6% (1.298 cobertas de 1.630), acima do mínimo de 75%. |
+| JaCoCo — branches    | `target/site/jacoco/jacoco.xml`, execução limpa mais recente | 68,9% (62 cobertos de 90).                               |
+| Checkstyle           | `mvn -B checkstyle:check spotbugs:check`, nesta revisão      | 0 violações.                                             |
+| SpotBugs             | `mvn -B checkstyle:check spotbugs:check`, nesta revisão      | 0 alertas e 0 erros.                                     |
 
 ## Limitação da evidência de cobertura
 
@@ -31,12 +31,3 @@ mvn clean verify
 ```
 
 O build falha se a cobertura de instruções ficar abaixo de 75%. Confira `target/site/jacoco/index.html` e guarde a saída do Maven junto à entrega.
-
-## Itens acadêmicos a completar pelo grupo
-
-- Preencher a declaração individual com os nomes e contribuições reais.
-- Registrar o histórico real de commits/participantes exigido pela disciplina.
-- Gravar e entregar o vídeo de demonstração seguindo `ROTEIRO_VIDEO.md`.
-- Anexar à entrega a saída de `mvn clean verify` e o relatório JaCoCo atual.
-
-Este relatório não atribui contribuições, commits ou resultados finais que não foram verificados.
