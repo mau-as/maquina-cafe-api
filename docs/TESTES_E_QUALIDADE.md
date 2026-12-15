@@ -1,6 +1,13 @@
 # Execução dos testes e análise estática
 
-Execute na raiz do repositório, com JDK 21 e Maven instalados:
+## Ambiente
+
+- Java: JDK 17
+- Build: Maven
+- Banco de dados de execução: PostgreSQL
+- Banco de dados dos testes de integração: H2 em memória
+
+Execute os comandos na raiz do projeto:
 
 ```bash
 mvn clean test
@@ -9,13 +16,15 @@ mvn checkstyle:check
 mvn spotbugs:check
 ```
 
-O conjunto contém testes unitários de domínio e serviço, além de testes de integração HTTP com banco H2 em memória. O banco de teste é isolado do PostgreSQL usado na execução normal.
+O conjunto contém testes unitários de domínio e serviço, testes de controller e testes de integração HTTP. O banco de teste é isolado do PostgreSQL usado na execução normal.
+
+A regra JaCoCo configurada no `pom.xml` exige pelo menos 75% de cobertura de instruções no projeto (contador `INSTRUCTION`, elemento `BUNDLE`). O comando `mvn verify` executa essa verificação; se o build terminar com `BUILD SUCCESS`, o limite configurado foi atendido.
 
 ## Evidências a guardar
 
-- Saída do comando `mvn clean verify`.
+- Saída completa de `mvn clean test` e `mvn verify`.
 - Relatório `target/site/jacoco/index.html`.
-- Saída de Checkstyle e SpotBugs.
+- Saída de Checkstyle e SpotBugs, caso esses comandos sejam executados.
 - Identificação do commit avaliado.
 
-A regra JaCoCo do build exige pelo menos 75% de cobertura de instruções. Se o build falhar nessa etapa, ampliar os testes e repetir a medição. Não reduzir a meta nem registrar uma cobertura estimada.
+Não registrar percentuais, quantidade de testes ou resultados de ferramentas sem consultar a saída correspondente.
