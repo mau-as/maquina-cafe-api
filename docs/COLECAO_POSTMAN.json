@@ -1,0 +1,22 @@
+{
+  "info": {
+    "name": "Máquina de Café API",
+    "description": "Coleção inicial para demonstrar os endpoints da API. Execute os requests em sequência quando dependerem de crédito, pedido ou token.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "dev-token-change-me" },
+    { "key": "pedidoId", "value": "1" }
+  ],
+  "item": [
+    { "name": "Cardápio", "request": { "method": "GET", "url": "{{baseUrl}}/produtos" } },
+    { "name": "Status", "request": { "method": "GET", "url": "{{baseUrl}}/status" } },
+    { "name": "Inserir crédito", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"valor\":10.00}" }, "url": "{{baseUrl}}/credito" } },
+    { "name": "Criar cappuccino", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"produtoId\":4,\"acucar\":2}" }, "url": "{{baseUrl}}/pedidos" } },
+    { "name": "Consultar pedido", "request": { "method": "GET", "url": "{{baseUrl}}/pedidos/{{pedidoId}}" } },
+    { "name": "Troco", "request": { "method": "POST", "url": "{{baseUrl}}/troco" } },
+    { "name": "Login operador", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"usuario\":\"operador\",\"senha\":\"troque-esta-senha\"}" }, "url": "{{baseUrl}}/operador/login" } },
+    { "name": "Estoque operador", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/operador/estoque" } }
+  ]
+}

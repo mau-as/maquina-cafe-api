@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: maquina-cafe-db
+    environment:
+      POSTGRES_DB: maquina_cafe
+      POSTGRES_USER: maquina
+      POSTGRES_PASSWORD: maquina_dev
+    ports: ["5432:5432"]
+    volumes: ["maquina-cafe-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U maquina -d maquina_cafe"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  maquina-cafe-data:

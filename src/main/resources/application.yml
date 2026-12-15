@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: maquina-cafe-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/maquina_cafe}
+    username: ${DB_USER:maquina}
+    password: ${DB_PASSWORD:maquina_dev}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+server:
+  port: 8080
+operator:
+  username: ${OPERATOR_USER:operador}
+  password: ${OPERATOR_PASSWORD:troque-esta-senha}
+  token: ${OPERATOR_TOKEN:dev-token-change-me}
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
