@@ -8,6 +8,7 @@ import br.usp.each.maquinacafe.dto.Requests.PriceRequest;
 import br.usp.each.maquinacafe.dto.Requests.RefillRequest;
 import br.usp.each.maquinacafe.service.MachineService;
 import br.usp.each.maquinacafe.exception.ApiException;
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import jakarta.validation.Valid;
 import java.time.LocalDateTime;
 import java.util.Map;
@@ -29,6 +30,9 @@ public class MachineController {
     private final MachineService service;
     private final String operatorToken;
 
+    @SuppressFBWarnings(
+            value = "EI_EXPOSE_REP2",
+            justification = "The injected service is a Spring-managed dependency used by this controller.")
     public MachineController(MachineService service,
             @Value("${operator.token}") String operatorToken) {
         this.service = service;

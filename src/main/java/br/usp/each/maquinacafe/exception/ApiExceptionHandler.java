@@ -1,11 +1,34 @@
 package br.usp.each.maquinacafe.exception;
-import org.springframework.http.*;
-import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.annotation.*;
+
 import java.util.Map;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
 @RestControllerAdvice
 public class ApiExceptionHandler {
- @ExceptionHandler(ApiException.class) ResponseEntity<?> handle(ApiException e){return ResponseEntity.status(e.getStatus()).body(Map.of("erro",e.getCode(),"mensagem",e.getMessage()));}
- @ExceptionHandler(MethodArgumentNotValidException.class) ResponseEntity<?> validation(MethodArgumentNotValidException e){return ResponseEntity.badRequest().body(Map.of("erro","DADOS_INVALIDOS","mensagem","Verifique os campos enviados."));}
- @ExceptionHandler(IllegalArgumentException.class) ResponseEntity<?> illegal(IllegalArgumentException e){return ResponseEntity.unprocessableEntity().body(Map.of("erro","OPERACAO_INVALIDA","mensagem",e.getMessage()));}
+    @ExceptionHandler(ApiException.class)
+    ResponseEntity<?> handle(ApiException exception) {
+        Map<String, String> body = Map.of(
+                "erro", exception.getCode(),
+                "mensagem", exception.getMessage());
+        return ResponseEntity.status(exception.getStatus()).body(body);
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    ResponseEntity<?> validation(MethodArgumentNotValidException exception) {
+        Map<String, String> body = Map.of(
+                "erro", "DADOS_INVALIDOS",
+                "mensagem", "Verifique os campos enviados.");
+        return ResponseEntity.badRequest().body(body);
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    ResponseEntity<?> illegal(IllegalArgumentException exception) {
+        Map<String, String> body = Map.of(
+                "erro", "OPERACAO_INVALIDA",
+                "mensagem", exception.getMessage());
+        return ResponseEntity.unprocessableEntity().body(body);
+    }
 }

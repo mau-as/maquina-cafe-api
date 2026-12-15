@@ -2,7 +2,7 @@ spring:
   application:
     name: maquina-cafe-api
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/maquina_cafe}
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/maquina_cafe}
     username: ${DB_USER:maquina}
     password: ${DB_PASSWORD:maquina_dev}
   jpa:

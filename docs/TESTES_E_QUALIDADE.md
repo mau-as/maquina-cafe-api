@@ -4,7 +4,7 @@
 
 - Java: JDK 17
 - Build: Maven
-- Banco de dados de execução: PostgreSQL
+- Banco de dados de execução: PostgreSQL 19 (Windows local na porta 5433; Docker Compose na porta 5434)
 - Banco de dados dos testes de integração: H2 em memória
 
 Execute os comandos na raiz do projeto:

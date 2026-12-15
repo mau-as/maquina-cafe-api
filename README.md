@@ -6,18 +6,50 @@ Projeto acadêmico de Engenharia de Sistemas de Informação (USP EACH), impleme
 
 - JDK 17 ou superior
 - Maven 3.9 ou superior
-- Docker com Docker Compose (ou PostgreSQL 17 instalado)
+- PostgreSQL 19 instalado e iniciado (serviço Windows `postgresql-x64-19`); alternativamente, Docker com Docker Compose para subir PostgreSQL 19
 
 ## 2. Executar
 
-No Windows, abra o terminal na pasta do projeto. O arquivo `executar.bat` sobe o banco e inicia a API; também é possível executar os comandos abaixo manualmente.
+No Windows, inicie o serviço `postgresql-x64-19` pelo aplicativo Serviços (`services.msc`). A instalação local usa a porta `5433`. O banco `maquina_cafe` e o usuário `maquina` precisam existir; veja abaixo a configuração inicial se ainda não foram criados. Em seguida, abra o terminal na pasta do projeto e execute `executar.bat`, ou rode Maven manualmente.
 
 Na raiz do projeto:
 
 ```bash
-docker compose up -d
 mvn spring-boot:run
 ```
+
+Como alternativa, Docker Compose sobe PostgreSQL 19 na porta local `5434` (sem conflitar com o serviço local na `5433`). Nesse caso, configure a URL no PowerShell antes de iniciar a API:
+
+```powershell
+$env:DB_URL = 'jdbc:postgresql://localhost:5434/maquina_cafe'
+mvn spring-boot:run
+```
+
+### Preparar banco e usuário na primeira execução
+
+Com o serviço PostgreSQL 19 iniciado, abra um terminal e crie um usuário e um banco para a aplicação. O comando pedirá a senha administrativa do PostgreSQL; escolha uma senha para `maquina` e use o mesmo valor em `DB_PASSWORD`:
+
+```powershell
+& 'C:\Program Files\PostgreSQL\19\bin\createuser.exe' -h localhost -p 5433 -U postgres --login --pwprompt maquina
+& 'C:\Program Files\PostgreSQL\19\bin\createdb.exe' -h localhost -p 5433 -U postgres -O maquina maquina_cafe
+```
+
+O primeiro comando solicita a senha administrativa e depois a senha nova do usuário `maquina`; o segundo também pode solicitar a senha administrativa. A senha solicitada para `postgres` é a senha administrativa e não é automaticamente a senha de `maquina`. Informe como `DB_PASSWORD` a senha definida para o usuário `maquina`.
+
+Se o usuário `maquina` já existir e a aplicação retornar `password authentication failed for user "maquina"`, não recrie o banco. Conecte-se como administrador ao PostgreSQL 19 e redefina apenas a senha do usuário da aplicação:
+
+```powershell
+& 'C:\Program Files\PostgreSQL\19\bin\psql.exe' -h localhost -p 5433 -U postgres -d postgres
+```
+
+No prompt do `psql`, rode `\password maquina`, informe uma nova senha duas vezes e saia com `\q`. Em seguida, no PowerShell que será usado para iniciar a API, configure a mesma senha temporariamente e execute o projeto:
+
+```powershell
+$env:DB_PASSWORD = Read-Host 'Senha definida para o usuário maquina'
+.\executar.bat
+```
+
+O comando solicitará a senha sem gravá-la no projeto nem nas configurações globais do Windows. Se o banco ou usuário ainda não existirem, use os comandos de criação acima. Para instalação já existente, não os execute novamente; confirme que `DB_USER`, `DB_PASSWORD` e `DB_URL` correspondem às credenciais configuradas.
 
 A API fica em `http://localhost:8080`. A documentação interativa fica em `http://localhost:8080/swagger-ui.html` e o documento OpenAPI em `http://localhost:8080/v3/api-docs`.
 
@@ -39,7 +71,7 @@ As configurações podem ser sobrescritas por variáveis de ambiente:
 
 | Variável | Padrão local | Uso |
 |---|---|---|
-| `DB_URL` | `jdbc:postgresql://localhost:5432/maquina_cafe` | URL JDBC |
+| `DB_URL` | `jdbc:postgresql://localhost:5433/maquina_cafe` | URL JDBC (PostgreSQL 19 local) |
 | `DB_USER` | `maquina` | Usuário do banco |
 | `DB_PASSWORD` | `maquina_dev` | Senha do banco |
 | `OPERATOR_USER` | `operador` | Usuário do operador |
@@ -106,6 +138,8 @@ O preparo é simulado com `previsaoTermino`. Ao consultar status/pedido ou inici
 
 ## 7. Testes e qualidade
 
+O registro das evidências e das limitações desta revisão está em [`docs/RELATORIO_QUALIDADE.md`](docs/RELATORIO_QUALIDADE.md). A cobertura só pode ser considerada validada para a versão atual após uma execução limpa de `mvn clean verify`.
+
 ```bash
 mvn test
 mvn verify
@@ -132,7 +166,7 @@ src/test/java/    # testes automatizados
 
 ## 9. Antes da entrega
 
-1. Executar os comandos de testes e qualidade em uma máquina com Maven e Docker.
+1. Executar os comandos de testes e qualidade com JDK 17 e Maven; iniciar PostgreSQL 19 apenas para validar a execução real da API.
 2. Corrigir falhas e registrar os resultados reais no relatório de qualidade.
 3. Importar `docs/COLECAO_POSTMAN.json` no Postman e demonstrar o fluxo.
 4. Gerar o diagrama final a partir da arquitetura efetivamente entregue.
