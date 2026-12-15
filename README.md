@@ -69,35 +69,35 @@ docker compose down -v
 
 As configurações podem ser sobrescritas por variáveis de ambiente:
 
-| Variável | Padrão local | Uso |
-|---|---|---|
-| `DB_URL` | `jdbc:postgresql://localhost:5433/maquina_cafe` | URL JDBC (PostgreSQL 19 local) |
-| `DB_USER` | `maquina` | Usuário do banco |
-| `DB_PASSWORD` | `maquina_dev` | Senha do banco |
-| `OPERATOR_USER` | `operador` | Usuário do operador |
-| `OPERATOR_PASSWORD` | `troque-esta-senha` | Senha local do operador |
-| `OPERATOR_TOKEN` | `dev-token-change-me` | Token local de operador |
+| Variável            | Padrão local                                    | Uso                            |
+| ------------------- | ----------------------------------------------- | ------------------------------ |
+| `DB_URL`            | `jdbc:postgresql://localhost:5433/maquina_cafe` | URL JDBC (PostgreSQL 19 local) |
+| `DB_USER`           | `maquina`                                       | Usuário do banco               |
+| `DB_PASSWORD`       | `maquina_dev`                                   | Senha do banco                 |
+| `OPERATOR_USER`     | `operador`                                      | Usuário do operador            |
+| `OPERATOR_PASSWORD` | `troque-esta-senha`                             | Senha local do operador        |
+| `OPERATOR_TOKEN`    | `dev-token-change-me`                           | Token local de operador        |
 
 Os valores padrão são exclusivamente para desenvolvimento local. Configure credenciais próprias antes de publicar ou demonstrar em ambiente compartilhado.
 
 ## 4. Endpoints
 
-| Método | Rota | Acesso | Descrição |
-|---|---|---|---|
-| GET | `/produtos` | Cliente | Cardápio, preços, duração e disponibilidade |
-| GET | `/status` | Cliente | Estado, crédito e preparos desde a limpeza |
-| POST | `/credito` | Cliente | Insere uma cédula/moeda aceita |
-| POST | `/troco` | Cliente | Devolve todo o crédito restante |
-| POST | `/pedidos` | Cliente | Cria pedido com produto e açúcar |
-| GET | `/pedidos/{id}` | Cliente | Consulta pedido e status |
-| POST | `/pedidos/{id}/cancelar` | Cliente | Cancela pedido ainda em preparo |
-| POST | `/operador/login` | Público | Valida credenciais e retorna token |
-| GET | `/operador/estoque` | Operador | Consulta reservatórios e alertas |
-| POST | `/operador/estoque/reabastecer` | Operador | Reabastece durante manutenção |
-| PUT | `/operador/produtos/{id}/preco` | Operador | Altera preço |
-| POST | `/operador/manutencao` | Operador | Entra ou sai da manutenção |
-| POST | `/operador/limpeza` | Operador | Registra limpeza em manutenção |
-| GET | `/operador/relatorio?inicio=...&fim=...` | Operador | Quantidade e faturamento por período |
+| Método | Rota                                     | Acesso   | Descrição                                   |
+| ------ | ---------------------------------------- | -------- | ------------------------------------------- |
+| GET    | `/produtos`                              | Cliente  | Cardápio, preços, duração e disponibilidade |
+| GET    | `/status`                                | Cliente  | Estado, crédito e preparos desde a limpeza  |
+| POST   | `/credito`                               | Cliente  | Insere uma cédula/moeda aceita              |
+| POST   | `/troco`                                 | Cliente  | Devolve todo o crédito restante             |
+| POST   | `/pedidos`                               | Cliente  | Cria pedido com produto e açúcar            |
+| GET    | `/pedidos/{id}`                          | Cliente  | Consulta pedido e status                    |
+| POST   | `/pedidos/{id}/cancelar`                 | Cliente  | Cancela pedido ainda em preparo             |
+| POST   | `/operador/login`                        | Público  | Valida credenciais e retorna token          |
+| GET    | `/operador/estoque`                      | Operador | Consulta reservatórios e alertas            |
+| POST   | `/operador/estoque/reabastecer`          | Operador | Reabastece durante manutenção               |
+| PUT    | `/operador/produtos/{id}/preco`          | Operador | Altera preço                                |
+| POST   | `/operador/manutencao`                   | Operador | Entra ou sai da manutenção                  |
+| POST   | `/operador/limpeza`                      | Operador | Registra limpeza em manutenção              |
+| GET    | `/operador/relatorio?inicio=...&fim=...` | Operador | Quantidade e faturamento por período        |
 
 Nas rotas de operador, enviar `Authorization: Bearer <token>`. O token é retornado no login.
 
@@ -163,14 +163,3 @@ src/main/java/br/usp/each/maquinacafe/
 src/test/java/    # testes automatizados
  docs/            # decisões, exemplos e documentos de entrega
 ```
-
-## 9. Antes da entrega
-
-1. Executar os comandos de testes e qualidade com JDK 17 e Maven; iniciar PostgreSQL 19 apenas para validar a execução real da API.
-2. Corrigir falhas e registrar os resultados reais no relatório de qualidade.
-3. Importar `docs/COLECAO_POSTMAN.json` no Postman e demonstrar o fluxo.
-4. Gerar o diagrama final a partir da arquitetura efetivamente entregue.
-5. Registrar commits reais de cada participante e preencher a declaração individual.
-6. Gravar o vídeo seguindo `docs/ROTEIRO_VIDEO.md`.
-
-Não preencher métricas, commits ou participação com dados fictícios.

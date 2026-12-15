@@ -15,6 +15,6 @@
 | RN11 | Operações do operador exigem token | Chamada sem token, token incorreto e token válido |
 | RN12 | Relatório por período com quantidade/faturamento; cancelados excluídos | Gerar vendas concluídas e canceladas e consultar período |
 
-## Observação sobre evidências
+## Como usar esta matriz
 
-Esta matriz é um plano de validação. Marcar cada cenário como aprovado somente depois de executá-lo e guardar a evidência (saída de teste, captura do Postman ou log). O enunciado exige testes unitários e de integração e cobertura mínima de 75%; a matriz, isoladamente, não comprova esses requisitos.
+A matriz relaciona as regras de negócio a cenários adequados para teste ou demonstração. Os resultados da suíte automatizada estão em `RELATORIO_QUALIDADE.md`; a matriz descreve os cenários e não substitui os relatórios gerados pelo Maven e pelo JaCoCo.

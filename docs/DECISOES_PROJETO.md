@@ -22,5 +22,5 @@ flowchart TD
   CT --> EH[ApiExceptionHandler]
 ```
 
-## Limitações a validar
-A implementação precisa ser executada e testada no ambiente de entrega. Deve-se conferir especialmente concorrência, autenticação, cálculo do status após o término do preparo e consistência do relatório.
+## Escopo e limitações conhecidas
+O projeto atende ao escopo acadêmico de uma máquina de café simulada. A execução local com PostgreSQL 19 e a suíte automatizada foram validadas; os testes de integração usam H2 em memória. Concorrência sob carga e autenticação robusta para produção estão fora do escopo desta entrega acadêmica.

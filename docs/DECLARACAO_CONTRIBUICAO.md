@@ -14,4 +14,4 @@ Mauricio Georges Silva Assad foi responsável por todas as etapas do trabalho: c
 
 ## Histórico e período
 
-O histórico de commits do repositório registra as etapas do trabalho; consulte `git log` para ver os hashes e as datas associados a cada alteração. O histórico disponível registra commits em 14/12/2026. A data do commit identifica quando o conteúdo foi registrado no Git e não substitui outras evidências de participação exigidas pela disciplina.
+O histórico de commits do repositório registra as etapas do trabalho. Consulte `git log` para ver os hashes e as datas das alterações; os commits disponíveis incluem registros de 14/12/2026.

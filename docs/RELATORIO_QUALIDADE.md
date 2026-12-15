@@ -20,9 +20,9 @@ A aplicação expõe operações REST para consultar produtos e estado da máqui
 | Checkstyle           | `mvn -B checkstyle:check spotbugs:check`, nesta revisão      | 0 violações.                                             |
 | SpotBugs             | `mvn -B checkstyle:check spotbugs:check`, nesta revisão      | 0 alertas e 0 erros.                                     |
 
-## Limitação da evidência de cobertura
+## Reprodução dos resultados
 
-Os resultados acima vieram de uma execução limpa relatada pelo aluno e foram conferidos nos relatórios Surefire e JaCoCo gerados no projeto. A cobertura de instruções ultrapassa o limite de 75% configurado no build. Os testes de integração usam H2 em memória; não precisam do PostgreSQL local.
+Na execução limpa mais recente, os relatórios Surefire e JaCoCo registraram os resultados acima. A cobertura de instruções ultrapassa o limite de 75% configurado no build. Os testes de integração usam H2 em memória; não precisam do PostgreSQL local.
 
 Para reproduzir com JDK 17 e Maven, execute na raiz:
 

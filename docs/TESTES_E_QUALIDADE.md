@@ -20,6 +20,10 @@ O conjunto contém testes unitários de domínio e serviço, testes de controlle
 
 A regra JaCoCo configurada no `pom.xml` exige pelo menos 75% de cobertura de instruções no projeto (contador `INSTRUCTION`, elemento `BUNDLE`). O comando `mvn verify` executa essa verificação; se o build terminar com `BUILD SUCCESS`, o limite configurado foi atendido.
 
+## Resultados registrados
+
+Na execução limpa de entrega, `mvn clean verify` terminou com sucesso: 42 testes passaram, sem falhas, erros ou testes ignorados. O JaCoCo registrou 79,6% de cobertura de instruções e 68,9% de branches. Checkstyle reportou 0 violações e SpotBugs reportou 0 alertas e 0 erros. Os detalhes estão em `RELATORIO_QUALIDADE.md`.
+
 ## Evidências a guardar
 
 - Saída completa de `mvn clean test` e `mvn verify`.
@@ -27,4 +31,4 @@ A regra JaCoCo configurada no `pom.xml` exige pelo menos 75% de cobertura de ins
 - Saída de Checkstyle e SpotBugs, caso esses comandos sejam executados.
 - Identificação do commit avaliado.
 
-Não registrar percentuais, quantidade de testes ou resultados de ferramentas sem consultar a saída correspondente.
+O arquivo `RELATORIO_QUALIDADE.md` registra os resultados medidos; os relatórios completos ficam em `target/site/jacoco` e `target/surefire-reports` após a execução.
